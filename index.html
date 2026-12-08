@@ -94,10 +94,10 @@
 
     /* Hero 自我介紹區 */
     .hero {
-      padding: 5.5rem 0 4rem;
+      padding: 5rem 0 4rem;
       border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.35fr 1fr;
       gap: 3rem;
       align-items: center;
     }
@@ -168,27 +168,53 @@
       border-color: var(--text-primary);
     }
 
-    .hero-summary-card {
+    /* 個人形象卡片（含照片） */
+    .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 2rem;
+      padding: 1.75rem;
       box-shadow: var(--shadow);
     }
 
-    .hero-summary-card h3 {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
+    }
+
+    .profile-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #EAE7E0;
+      flex-shrink: 0;
+    }
+
+    .profile-identity h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-identity p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+      line-height: 1.5;
     }
 
     .skill-list {
       list-style: none;
       display: grid;
-      gap: 0.85rem;
-      font-size: 0.95rem;
+      gap: 0.75rem;
+      font-size: 0.92rem;
     }
 
     .skill-list li strong {
@@ -201,7 +227,7 @@
       color: var(--text-secondary);
     }
 
-    /* 作品集區塊 */
+    /* 通用區塊 */
     .section {
       padding: 4.5rem 0;
       border-bottom: 1px solid var(--border);
@@ -349,6 +375,78 @@
       text-decoration: underline;
     }
 
+    /* 學經歷與背景區塊 */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .resume-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+
+    .resume-card h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .timeline {
+      list-style: none;
+      position: relative;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.6rem;
+      top: 0.45rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .timeline-period {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-role {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-note {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
     /* 聯絡區塊 */
     .contact-box {
       background: var(--bg-card);
@@ -432,8 +530,11 @@
     }
 
     @media (max-width: 768px) {
-      .hero {
+      .hero,
+      .resume-grid {
         grid-template-columns: 1fr;
+      }
+      .hero {
         padding: 3.5rem 0 3rem;
       }
       .hero h1 {
@@ -452,7 +553,7 @@
       <a href="#" class="brand">憶啟之心<span>Stan Studio</span></a>
       <nav>
         <a href="#works">精選作品</a>
-        <a href="#about">創作脈絡</a>
+        <a href="#experience">學經歷背景</a>
         <a href="#contact">聯繫交流</a>
       </nav>
     </div>
@@ -469,12 +570,20 @@
         </p>
         <div class="hero-actions">
           <a href="#works" class="btn-primary">瀏覽全部作品</a>
-          <a href="#contact" class="btn-outline">合作與交流</a>
+          <a href="#experience" class="btn-outline">學經歷與背景</a>
         </div>
       </div>
 
-      <div class="hero-summary-card">
-        <h3>創作領域與技術棧一覽</h3>
+      <!-- 個人照片與專長卡片 -->
+      <div class="profile-card">
+        <div class="profile-header">
+          <!-- 將 src 換成你的個人照片路徑，例如 ./images/avatar.jpg -->
+          <img class="profile-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Stan 蕭翔允 個人照片">
+          <div class="profile-identity">
+            <h3>Stan 蕭翔允</h3>
+            <p>跨界創作者 / 網頁與自動化開發<br>台灣 · 台北 / 宜蘭</p>
+          </div>
+        </div>
         <ul class="skill-list">
           <li><strong>網站與程式</strong><span>HTML/CSS/JS、Google Apps Script、自動化爬蟲</span></li>
           <li><strong>遊戲開發</strong><span>GDevelop 2D 橫向動作遊戲、視覺化腳本與角色動畫</span></li>
@@ -502,6 +611,68 @@
       </div>
 
       <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <!-- 學經歷與背景區 -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">學經歷與跨域軌跡</h2>
+          <p class="section-subtitle">結合產業實務觀察、數位工具開發與長期創作累積</p>
+        </div>
+      </div>
+
+      <div class="resume-grid">
+        <!-- 左欄：工作與專案經歷 -->
+        <div class="resume-card">
+          <h3>實務與專案經歷</h3>
+          <ul class="timeline">
+            <li class="timeline-item">
+              <div class="timeline-period">2025 — 至今</div>
+              <div class="timeline-role">獨立數位創作者 / 網頁與自動化專案開發</div>
+              <div class="timeline-org">憶啟之心數位工作室（Stan Studio）</div>
+              <p class="timeline-note">規劃與建置品牌展示網站、互動工具（星盤 × MBTI 分析、療癒日記應用）與自動化資訊彙整系統，並負責好適屋 House Box 網站內容架構優化。</p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-period">2024 — 至今</div>
+              <div class="timeline-role">不動產業務與建築空間觀察</div>
+              <div class="timeline-org">台北 / 宜蘭地區</div>
+              <p class="timeline-note">累積建築結構、建商沿革與空間尺度實務經驗，同步經營「建築拾光」攝影專頁記錄城市街區建築風貌。</p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-period">過往經歷</div>
+              <div class="timeline-role">資訊系統與旅宿營運相關職務</div>
+              <div class="timeline-org">Sien Information / 宜蘭度假旅宿</div>
+              <p class="timeline-note">參與系統支援與營運流程協作，培養跨部門溝通與數位工具導入能力。</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 右欄：學歷與進修認證 -->
+        <div class="resume-card">
+          <h3>學歷與專業進修</h3>
+          <ul class="timeline">
+            <li class="timeline-item">
+              <div class="timeline-period">大學學歷</div>
+              <div class="timeline-role">大學部畢業（請填入你的學校與科系名稱）</div>
+              <div class="timeline-org">台灣 · 台中</div>
+              <p class="timeline-note">在學期間培養獨立解決問題與自主學習習慣，奠定跨領域整合基礎。</p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-period">2025 — 2026 持續進修</div>
+              <div class="timeline-role">數位行銷、生成式引擎優化（GEO）與全端基礎</div>
+              <div class="timeline-org">燒賣研究所 / 線上技術與設計社群</div>
+              <p class="timeline-note">系統性研習銷售漏斗、品牌文案、GitHub 靜態網站部署、Google Apps Script 自動化腳本與 GDevelop 2D 遊戲開發。</p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-period">技術工具進修</div>
+              <div class="timeline-role">AutoCAD 2D / 3D 電腦輔助製圖</div>
+              <div class="timeline-org">工程與建築空間製圖實作</div>
+              <p class="timeline-note">熟悉幾何平面繪製與基礎立體建模邏輯，輔助建築與模組空間概念呈現。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- 聯絡區 -->
