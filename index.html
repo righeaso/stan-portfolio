@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stan 蕭翔允｜數位創作與跨界作品集</title>
+  <!-- 瀏覽器分頁小圖示（Favicon）自動同步個人照片 -->
+  <link id="siteFavicon" rel="icon" href="./avatar.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -37,12 +39,18 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* 防止圖片被隨意拖曳另存 */
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
     /* 導覽列 */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 247, 244, 0.9);
+      background: rgba(248, 247, 244, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -50,13 +58,16 @@
     .nav-container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
       font-family: 'Noto Serif TC', serif;
       font-size: 1.25rem;
       font-weight: 700;
@@ -65,12 +76,21 @@
       letter-spacing: 0.05em;
     }
 
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+      background: #EAE7E0;
+      flex-shrink: 0;
+    }
+
     .brand span {
       font-family: 'Noto Sans TC', sans-serif;
       font-size: 0.8rem;
       font-weight: 400;
       color: var(--text-secondary);
-      margin-left: 0.5rem;
     }
 
     nav a {
@@ -589,7 +609,10 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">憶啟之心<span>Stan Studio</span></a>
+      <a href="#" class="brand">
+        <img id="siteLogoImg" class="brand-logo" src="./avatar.jpg" alt="憶啟之心 Logo">
+        憶啟之心<span>Stan Studio</span>
+      </a>
       <nav>
         <a href="#works">精選作品</a>
         <a href="javascript:void(0)" onclick="openProfileModal()">學經歷背景</a>
@@ -680,6 +703,28 @@
   </div>
 
   <script>
+    // 集中管理個人照片 / 網站 Logo 路徑（若你的圖片檔名不同，只需修改這一行即可全站同步）
+    const AVATAR_URL = './avatar.jpg';
+
+    (function syncBrandingImages() {
+      const logoImg = document.getElementById('siteLogoImg');
+      const cardImg = document.getElementById('personalPhoto');
+      const favicon = document.getElementById('siteFavicon');
+      if (logoImg) logoImg.src = AVATAR_URL;
+      if (cardImg) cardImg.src = AVATAR_URL;
+      if (favicon) favicon.href = AVATAR_URL;
+    })();
+
+    // 鎖右鍵與防圖片拖曳另存保護
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+    document.addEventListener('dragstart', function(e) {
+      if (e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
+
     const worksData = [
       {
         id: 1,
@@ -823,10 +868,9 @@
     };
 
     window.openProfileModal = function() {
-      const photoSrc = document.getElementById('personalPhoto').src;
       modalContent.innerHTML = `
         <div class="profile-modal-top">
-          <img class="profile-modal-avatar" src="${photoSrc}" alt="Stan 蕭翔允">
+          <img class="profile-modal-avatar" src="${AVATAR_URL}" alt="Stan 蕭翔允">
           <div>
             <span class="work-category">個人檔案 · 跨界創作者</span>
             <h2 style="font-family: 'Noto Serif TC', serif; margin-top: 0.45rem; font-size: 1.5rem;">Stan 蕭翔允</h2>
