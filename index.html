@@ -161,6 +161,8 @@
       border-radius: 6px;
       text-decoration: none;
       font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
       transition: border-color 0.2s;
     }
 
@@ -168,13 +170,20 @@
       border-color: var(--text-primary);
     }
 
-    /* 個人形象卡片（含照片） */
+    /* 個人形象卡片 */
     .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.75rem;
       box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(30, 36, 43, 0.08);
     }
 
     .profile-header {
@@ -213,18 +222,34 @@
     .skill-list {
       list-style: none;
       display: grid;
-      gap: 0.75rem;
+      gap: 0.8rem;
       font-size: 0.92rem;
+    }
+
+    .skill-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
     }
 
     .skill-list li strong {
       color: var(--text-primary);
-      display: inline-block;
-      width: 5.5rem;
+      flex-shrink: 0;
+      width: 4.8rem;
     }
 
     .skill-list li span {
       color: var(--text-secondary);
+    }
+
+    .profile-more-hint {
+      margin-top: 1.15rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
     }
 
     /* 通用區塊 */
@@ -375,78 +400,6 @@
       text-decoration: underline;
     }
 
-    /* 學經歷與背景區塊 */
-    .resume-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
-
-    .resume-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-    }
-
-    .resume-card h3 {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 1.2rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-primary);
-    }
-
-    .timeline {
-      list-style: none;
-      position: relative;
-      padding-left: 1.25rem;
-      border-left: 2px solid var(--border);
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .timeline-item {
-      position: relative;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -1.6rem;
-      top: 0.45rem;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .timeline-period {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 0.2rem;
-    }
-
-    .timeline-role {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .timeline-org {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.35rem;
-    }
-
-    .timeline-note {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
     /* 聯絡區塊 */
     .contact-box {
       background: var(--bg-card);
@@ -477,11 +430,11 @@
       flex-wrap: wrap;
     }
 
-    /* 預覽彈窗 Modal */
+    /* 預覽彈窗 Modal（共用：作品詳情 / 個人資訊） */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 24, 28, 0.6);
+      background: rgba(20, 24, 28, 0.65);
       display: none;
       justify-content: center;
       align-items: center;
@@ -495,31 +448,116 @@
 
     .modal-card {
       background: var(--bg-card);
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
-      border-radius: 10px;
-      padding: 2rem;
+      border-radius: 12px;
+      padding: 2.25rem;
       position: relative;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
     }
 
     .modal-close {
       position: absolute;
       top: 1.2rem;
-      right: 1.5rem;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
+      right: 1.4rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      line-height: 1;
       cursor: pointer;
       color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .modal-body img {
+    .modal-close:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .modal-body img.work-preview-img {
       width: 100%;
       border-radius: 6px;
       margin: 1rem 0;
       border: 1px solid var(--border);
+    }
+
+    /* 個人資訊彈窗內部排版 */
+    .profile-modal-top {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-modal-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .profile-modal-section {
+      margin-bottom: 1.6rem;
+    }
+
+    .profile-modal-section h4 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      padding-left: 0.65rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .modal-timeline {
+      list-style: none;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .modal-timeline li {
+      position: relative;
+    }
+
+    .modal-timeline li::before {
+      content: '';
+      position: absolute;
+      left: -1.43rem;
+      top: 0.45rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .modal-timeline .period {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .modal-timeline .role {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-timeline .desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
     }
 
     footer {
@@ -530,15 +568,16 @@
     }
 
     @media (max-width: 768px) {
-      .hero,
-      .resume-grid {
-        grid-template-columns: 1fr;
-      }
       .hero {
+        grid-template-columns: 1fr;
         padding: 3.5rem 0 3rem;
       }
       .hero h1 {
         font-size: 1.9rem;
+      }
+      .profile-modal-top {
+        flex-direction: column;
+        align-items: flex-start;
       }
       nav {
         display: none;
@@ -553,7 +592,7 @@
       <a href="#" class="brand">憶啟之心<span>Stan Studio</span></a>
       <nav>
         <a href="#works">精選作品</a>
-        <a href="#experience">學經歷背景</a>
+        <a href="javascript:void(0)" onclick="openProfileModal()">學經歷背景</a>
         <a href="#contact">聯繫交流</a>
       </nav>
     </div>
@@ -563,33 +602,33 @@
     <!-- 首屏介紹 -->
     <section class="hero" id="about">
       <div>
-        <span class="hero-tag">程式開發 · 網站設計 · 遊戲實驗 · 建築攝影 · 小說創作</span>
+        <span class="hero-tag">網站架設 · 效率工具 · 互動小遊戲 · 建築攝影 · 小說創作</span>
         <h1>用邏輯建構工具，<br>以文字與影像保存日常微光。</h1>
         <p>
-          你好，我是 Stan（蕭翔允）。專注於輕量化網頁系統、自動化工具開發與 2D 遊戲實作；工作之餘習慣走訪城市街區記錄建築光影，並撰寫奇幻與都市題材小說。這裡收錄我獨立完成與持續迭代的數位作品。
+          你好，我是 Stan（蕭翔允）。專注於品牌網站設計、日常作業自動化工具與互動網頁小遊戲開發；工作之餘習慣走訪城市街區記錄建築光影，並撰寫奇幻與都市題材小說。這裡收錄我獨立完成與持續迭代的數位作品。
         </p>
         <div class="hero-actions">
           <a href="#works" class="btn-primary">瀏覽全部作品</a>
-          <a href="#experience" class="btn-outline">學經歷與背景</a>
+          <button type="button" class="btn-outline" onclick="openProfileModal()">學經歷與背景</button>
         </div>
       </div>
 
-      <!-- 個人照片與專長卡片 -->
-      <div class="profile-card">
+      <!-- 個人照片與大眾化服務內容卡片（點擊開啟同頁詳細資料） -->
+      <div class="profile-card" onclick="openProfileModal()" role="button" tabindex="0" aria-label="點擊查看 Stan 完整學經歷與介紹">
         <div class="profile-header">
-          <!-- 將 src 換成你的個人照片路徑，例如 ./images/avatar.jpg -->
-          <img class="profile-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Stan 蕭翔允 個人照片">
+          <img id="personalPhoto" class="profile-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Stan 蕭翔允 個人照片">
           <div class="profile-identity">
             <h3>Stan 蕭翔允</h3>
-            <p>跨界創作者 / 網頁與自動化開發<br>台灣 · 台北 / 宜蘭</p>
+            <p>跨界創作者 / 網站與數位工具開發<br>台灣 · 台北 / 宜蘭</p>
           </div>
         </div>
         <ul class="skill-list">
-          <li><strong>網站與程式</strong><span>HTML/CSS/JS、Google Apps Script、自動化爬蟲</span></li>
-          <li><strong>遊戲開發</strong><span>GDevelop 2D 橫向動作遊戲、視覺化腳本與角色動畫</span></li>
+          <li><strong>網站與程式</strong><span>品牌形象網站架設、日常重複作業自動化小工具</span></li>
+          <li><strong>遊戲開發</strong><span>互動網頁小遊戲製作、趣味活動小遊戲開發</span></li>
           <li><strong>攝影記錄</strong><span>城市街區建築觀察、空間光影紀實（建築拾光）</span></li>
           <li><strong>小說撰寫</strong><span>奇幻冒險與現代題材長短篇故事企劃</span></li>
         </ul>
+        <div class="profile-more-hint">點擊查看完整學經歷與背景 →</div>
       </div>
     </section>
 
@@ -613,68 +652,6 @@
       <div class="portfolio-grid" id="portfolioGrid"></div>
     </section>
 
-    <!-- 學經歷與背景區 -->
-    <section class="section" id="experience">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">學經歷與跨域軌跡</h2>
-          <p class="section-subtitle">結合產業實務觀察、數位工具開發與長期創作累積</p>
-        </div>
-      </div>
-
-      <div class="resume-grid">
-        <!-- 左欄：工作與專案經歷 -->
-        <div class="resume-card">
-          <h3>實務與專案經歷</h3>
-          <ul class="timeline">
-            <li class="timeline-item">
-              <div class="timeline-period">2025 — 至今</div>
-              <div class="timeline-role">獨立數位創作者 / 網頁與自動化專案開發</div>
-              <div class="timeline-org">憶啟之心數位工作室（Stan Studio）</div>
-              <p class="timeline-note">規劃與建置品牌展示網站、互動工具（星盤 × MBTI 分析、療癒日記應用）與自動化資訊彙整系統，並負責好適屋 House Box 網站內容架構優化。</p>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-period">2024 — 至今</div>
-              <div class="timeline-role">不動產業務與建築空間觀察</div>
-              <div class="timeline-org">台北 / 宜蘭地區</div>
-              <p class="timeline-note">累積建築結構、建商沿革與空間尺度實務經驗，同步經營「建築拾光」攝影專頁記錄城市街區建築風貌。</p>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-period">過往經歷</div>
-              <div class="timeline-role">資訊系統與旅宿營運相關職務</div>
-              <div class="timeline-org">Sien Information / 宜蘭度假旅宿</div>
-              <p class="timeline-note">參與系統支援與營運流程協作，培養跨部門溝通與數位工具導入能力。</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- 右欄：學歷與進修認證 -->
-        <div class="resume-card">
-          <h3>學歷與專業進修</h3>
-          <ul class="timeline">
-            <li class="timeline-item">
-              <div class="timeline-period">大學學歷</div>
-              <div class="timeline-role">大學部畢業（請填入你的學校與科系名稱）</div>
-              <div class="timeline-org">台灣 · 台中</div>
-              <p class="timeline-note">在學期間培養獨立解決問題與自主學習習慣，奠定跨領域整合基礎。</p>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-period">2025 — 2026 持續進修</div>
-              <div class="timeline-role">數位行銷、生成式引擎優化（GEO）與全端基礎</div>
-              <div class="timeline-org">燒賣研究所 / 線上技術與設計社群</div>
-              <p class="timeline-note">系統性研習銷售漏斗、品牌文案、GitHub 靜態網站部署、Google Apps Script 自動化腳本與 GDevelop 2D 遊戲開發。</p>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-period">技術工具進修</div>
-              <div class="timeline-role">AutoCAD 2D / 3D 電腦輔助製圖</div>
-              <div class="timeline-org">工程與建築空間製圖實作</div>
-              <p class="timeline-note">熟悉幾何平面繪製與基礎立體建模邏輯，輔助建築與模組空間概念呈現。</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- 聯絡區 -->
     <section class="section" id="contact" style="border-bottom: none;">
       <div class="contact-box">
@@ -694,7 +671,7 @@
     <p>© 2026 Stan 蕭翔允 · 憶啟之心數位工作室 ｜ 純靜態架構託管於 GitHub Pages</p>
   </footer>
 
-  <!-- 作品詳情預覽彈窗 -->
+  <!-- 同頁彈出視窗 Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-card">
       <button class="modal-close" id="closeModalBtn" aria-label="關閉">&times;</button>
@@ -710,8 +687,8 @@
         categoryLabel: '網站開發',
         year: '2026',
         title: '紙間微光｜三語療癒日記應用',
-        summary: '支援繁中、英文與日文的輕量化日記 Web App，整合 PWA 離線安裝與陪伴角色解鎖機制。',
-        detail: '針對日常情緒書寫設計的靜態網頁應用，採用無伺服器架構與本地/雲端同步機制，提供乾淨無干擾的書寫介面與背景音樂陪伴。',
+        summary: '支援繁中、英文與日文的輕量化日記網頁應用，提供無干擾書寫介面與陪伴角色解鎖機制。',
+        detail: '針對日常情緒書寫設計的輕量化網頁應用，支援手機與電腦安裝使用，提供乾淨無干擾的書寫介面與背景音樂陪伴。',
         image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80',
         externalUrl: 'https://paper-glimmer.vercel.app',
         externalText: '造訪線上網站 ↗'
@@ -722,8 +699,8 @@
         categoryLabel: '網站開發',
         year: '2026',
         title: '星盤 × MBTI 性格分析網站',
-        summary: '結合占星命盤特質與 MBTI 人格維度的互動分析網頁，呈現多維度性格洞察與視覺化呈現。',
-        detail: '將星座行星能量與 MBTI 十六型人格邏輯整合於前端互動介面，讓使用者能快速對照自身特質、盲點與人際互動傾向。',
+        summary: '結合星座命盤特質與 MBTI 人格維度的互動分析網頁，呈現多維度性格洞察與視覺化說明。',
+        detail: '將星座特質與 MBTI 十六型人格分析整合於互動網頁，讓使用者能快速對照自身性格優勢、盲點與人際互動傾向。',
         image: 'https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?auto=format&fit=crop&w=800&q=80',
         externalUrl: '',
         externalText: ''
@@ -734,8 +711,8 @@
         categoryLabel: '網站設計',
         year: '2026',
         title: '檸檬（Fubon Angels）個人應援網站',
-        summary: '為啦啦隊員檸檬打造的單頁式應援網站，整合應援語錄卡片、班表篩選、全螢幕應援板與背景音樂控制。',
-        detail: '以明亮應援色系與互動功能為主軸，提供粉絲應援板模式、班表分類檢視與語錄切換體驗，並採純前端靜態方式部署。',
+        summary: '為啦啦隊員檸檬打造的單頁式應援網站，整合應援語錄卡片、班表篩選、全螢幕應援板與背景音樂。',
+        detail: '以明亮應援色系與互動功能為主軸，提供粉絲應援板模式、班表分類檢視與語錄切換體驗，手機與電腦皆可順暢瀏覽。',
         image: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=800&q=80',
         externalUrl: '',
         externalText: ''
@@ -743,11 +720,11 @@
       {
         id: 4,
         category: 'web',
-        categoryLabel: '自動化程式',
+        categoryLabel: '效率工具',
         year: '2026',
-        title: '行銷資訊快報｜自動化情報系統',
-        summary: '以 Google Apps Script 建構的每日新聞聚合與去重排程，定時過濾並寄送數位行銷趨勢摘要。',
-        detail: '透過腳本自動抓取多組 RSS 情報源，結合關鍵字過濾與 AI 摘要分類，每天早上 8 點自動彙整並發送精簡電子報，節省人工蒐集時間。',
+        title: '行銷資訊快報｜每日新聞自動彙整',
+        summary: '每天早上定時自動蒐集並過濾重複新聞，將最新數位行銷與產業趨勢寄送至信箱的自動化小工具。',
+        detail: '透過雲端排程自動抓取多組產業情報源，結合關鍵字過濾與重點摘要，每天早上 8 點自動寄出精簡電子報，大幅節省人工蒐集資料的時間。',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
         externalUrl: '',
         externalText: ''
@@ -755,11 +732,11 @@
       {
         id: 5,
         category: 'game',
-        categoryLabel: '2D 遊戲',
+        categoryLabel: '網頁遊戲',
         year: '2026',
-        title: '橫向動作格鬥網頁遊戲專案',
-        summary: '基於 GDevelop 引擎開發的 2D 橫向卷軸動作遊戲，包含自製角色幀動畫與連擊判定邏輯。',
-        detail: '向經典街機橫向動作遊戲致敬的個人實作專案，獨立設計角色動作狀態機、碰撞箱判定與關卡節奏，可直接於瀏覽器遊玩。',
+        title: '橫向動作格鬥網頁小遊戲',
+        summary: '打開瀏覽器就能直接遊玩的 2D 橫向卷軸動作遊戲，包含自製角色動作與連擊關卡設計。',
+        detail: '向經典街機橫向動作遊戲致敬的個人實作專案，獨立設計角色動作動畫、打擊判定與關卡節奏，無需下載安裝即可於網頁試玩。',
         image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
         externalUrl: '',
         externalText: ''
@@ -838,9 +815,59 @@
       modalContent.innerHTML = `
         <span class="work-category">${work.categoryLabel} · ${work.year}</span>
         <h2 style="font-family: 'Noto Serif TC', serif; margin-top: 0.75rem;">${work.title}</h2>
-        <img src="${work.image}" alt="${work.title}">
+        <img class="work-preview-img" src="${work.image}" alt="${work.title}">
         <p style="color: var(--text-primary); margin-bottom: 1.25rem;">${work.detail}</p>
         ${work.externalUrl ? `<a href="${work.externalUrl}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;">${work.externalText}</a>` : ''}
+      `;
+      modal.classList.add('open');
+    };
+
+    window.openProfileModal = function() {
+      const photoSrc = document.getElementById('personalPhoto').src;
+      modalContent.innerHTML = `
+        <div class="profile-modal-top">
+          <img class="profile-modal-avatar" src="${photoSrc}" alt="Stan 蕭翔允">
+          <div>
+            <span class="work-category">個人檔案 · 跨界創作者</span>
+            <h2 style="font-family: 'Noto Serif TC', serif; margin-top: 0.45rem; font-size: 1.5rem;">Stan 蕭翔允</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.25rem;">
+              活動據點：台灣 台北 / 宜蘭 ｜ 品牌工作室：憶啟之心數位工作室
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-modal-section">
+          <h4>關於我與服務內容</h4>
+          <p style="color: var(--text-secondary); font-size: 0.94rem;">
+            習慣在理性架構與感性敘事之間切換的獨立創作者。協助個人品牌與店家規劃簡潔好用的形象網站、建立日常重複作業的自動化工具，也製作互動網頁小遊戲；閒暇時走訪城市巷弄拍攝建築光影，並撰寫奇幻與現代題材小說。
+          </p>
+        </div>
+
+        <div class="profile-modal-section" style="margin-bottom: 0;">
+          <h4>學經歷與進修軌跡</h4>
+          <ul class="modal-timeline">
+            <li>
+              <div class="period">2025 — 至今 · 獨立專案與工作室</div>
+              <div class="role">品牌網站架設、自動化流程設計與內容優化</div>
+              <div class="desc">建置多項品牌展示網站與互動網頁工具，並協助模組化建築品牌「好適屋 House Box」進行網站架構與應用情境重整。</div>
+            </li>
+            <li>
+              <div class="period">2024 — 至今 · 產業實務與空間觀察</div>
+              <div class="role">不動產業務與建築結構紀實（台北 / 宜蘭）</div>
+              <div class="desc">深入研究建築年代、空間尺度與建商沿革，同步經營「建築拾光」專頁記錄城市街區光影。</div>
+            </li>
+            <li>
+              <div class="period">過往經歷</div>
+              <div class="role">資訊系統支援與旅宿營運協作</div>
+              <div class="desc">曾任職於資訊公司與宜蘭度假旅宿體系，累積跨部門溝通與數位工具導入經驗。</div>
+            </li>
+            <li>
+              <div class="period">學歷與持續進修</div>
+              <div class="role">大學部畢業（台中）｜數位行銷、搜尋能見度優化與電腦輔助製圖進修</div>
+              <div class="desc">持續研習品牌文案、網站架設與空間製圖實作。</div>
+            </li>
+          </ul>
+        </div>
       `;
       modal.classList.add('open');
     };
@@ -848,6 +875,9 @@
     closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
     });
 
     filterBtns.forEach(btn => {
