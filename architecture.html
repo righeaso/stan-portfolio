@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>建築拾光｜城市街區光影紀實 — Stan 蕭翔允</title>
+  <link rel="icon" href="./avatar.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #F8F7F4;
+      --bg-card: #FFFFFF;
+      --text-primary: #1E242B;
+      --text-secondary: #5A6470;
+      --accent: #9A6B32;
+      --accent-soft: #F2ECE3;
+      --border: #E5E2DC;
+      --shadow: 0 8px 24px rgba(30, 36, 43, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1080px; margin: 0 auto; padding: 0.85rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-family: 'Noto Serif TC', serif; font-size: 1.25rem; font-weight: 700;
+      color: var(--text-primary); text-decoration: none; letter-spacing: 0.05em;
+    }
+    .brand-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); }
+    .back-link {
+      color: #FFFFFF; background: var(--text-primary); text-decoration: none;
+      padding: 0.55rem 1.1rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500;
+      min-height: 44px; display: inline-flex; align-items: center;
+    }
+    .back-link:hover { background: var(--accent); }
+    main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .hero { padding: 4rem 0 2.5rem; }
+    .hero-tag {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-size: 0.85rem; font-weight: 500; padding: 0.3rem 0.85rem; border-radius: 4px;
+      margin-bottom: 1.2rem; letter-spacing: 0.04em;
+    }
+    h1 { font-family: 'Noto Serif TC', serif; font-size: 2.3rem; line-height: 1.35; margin-bottom: 1.2rem; }
+    .lead { color: var(--text-secondary); font-size: 1.05rem; max-width: 760px; margin-bottom: 1rem; }
+    .section { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+    .section-title { font-family: 'Noto Serif TC', serif; font-size: 1.6rem; margin-bottom: 1.2rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .photo-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .photo-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .photo-card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #EAE7E0; }
+    .photo-body { padding: 1.1rem 1.25rem; }
+    .photo-body h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+    .photo-body p { font-size: 0.9rem; color: var(--text-secondary); }
+    .points { list-style: none; display: grid; gap: 0.5rem; color: var(--text-secondary); font-size: 0.98rem; }
+    .points li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+    .btn-primary {
+      background: var(--text-primary); color: #FFFFFF; min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none;
+      font-size: 0.95rem; font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary);
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-size: 0.95rem;
+    }
+    .actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    footer { text-align: center; padding: 2.5rem 1.5rem; color: var(--text-secondary); font-size: 0.85rem; }
+    @media (max-width: 768px) {
+      .gallery { grid-template-columns: 1fr; }
+      h1 { font-size: 1.85rem; }
+      .actions .btn-primary, .actions .btn-outline { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="./index.html" class="brand">
+        <img class="brand-logo" src="./avatar.jpg" alt="憶啟之心 Logo">
+        憶啟之心
+      </a>
+      <a href="./index.html" class="back-link">← 回作品集</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-tag">建築攝影 · 空間觀察</span>
+      <h1>建築拾光｜城市街區光影紀實</h1>
+      <p class="lead">從古蹟到現代建築，每一座建築都承載著時代的記憶與文化的故事。</p>
+      <p class="lead">這個系列記錄了我在建築與空間探索中的所見所思。從歷史建築的細節之美，到現代空間的設計理念，每一次觀察都是一次新的發現。</p>
+      <p class="lead">我關注建築如何與環境、文化和人們的生活相互影響。透過攝影與文字記錄，我希望呈現建築背後的故事與情感。這些作品不僅是對建築形式的記錄，更是對空間意義的思考與探索。</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">作品照片</h2>
+      <div class="gallery">
+        <article class="photo-card">
+          <img src="https://legendary-sunburst-0eb93f.netlify.app/images/architecture.jpg" alt="空間與建築的探索 — 紅磚歷史街屋" loading="lazy">
+          <div class="photo-body">
+            <h3>紅磚歷史街屋</h3>
+            <p>藍天下的紅磚老屋與拱廊，地面層的盆栽與延伸的街道，是老街日常的樣子。</p>
+          </div>
+        </article>
+        <article class="photo-card">
+          <img src="https://legendary-sunburst-0eb93f.netlify.app/images/architecture-2.jpg" alt="建築圖片 2 — 夜間牌樓" loading="lazy">
+          <div class="photo-body">
+            <h3>夜色牌樓</h3>
+            <p>夜裡被金色燈光照亮的五拱門牌樓，濕潤的地面映著倒影，安靜又有儀式感。</p>
+          </div>
+        </article>
+        <article class="photo-card">
+          <img src="https://legendary-sunburst-0eb93f.netlify.app/images/architecture-3.jpg" alt="建築圖片 3 — 傳統廟宇大門" loading="lazy">
+          <div class="photo-body">
+            <h3>廟宇大門</h3>
+            <p>紅白相間的傳統廟宇大門與石階，記錄信仰建築在城市裡的分量。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">這個系列在看什麼</h2>
+      <ul class="points">
+        <li>記錄台灣與各地的特色建築</li>
+        <li>探索建築與文化的深層連結</li>
+        <li>透過攝影呈現建築的細節之美</li>
+        <li>結合歷史背景與空間美學的觀察</li>
+      </ul>
+      <div class="actions">
+        <a href="https://www.facebook.com/ARCHITECTUREMOMENTS77/" target="_blank" rel="noopener" class="btn-primary">前往建築拾光 FB 專頁</a>
+        <a href="./index.html#contact" class="btn-outline">創作交流</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Stan 蕭翔允 · 憶啟之心數位工作室 ｜ 建築拾光</p>
+  </footer>
+</body>
+</html>
