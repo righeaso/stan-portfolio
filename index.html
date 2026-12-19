@@ -312,6 +312,57 @@
       font-weight: 500;
     }
 
+    /* 服務方案 */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card.featured {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .service-price {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .service-price small {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .service-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .service-card ul li::before {
+      content: '✓ ';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     /* 通用區塊 */
     .section {
       padding: 4.5rem 0;
@@ -349,7 +400,11 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      padding: 0.45rem 1rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1rem;
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.9rem;
@@ -453,6 +508,10 @@
       border: none;
       font-family: inherit;
       font-size: 0.9rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.4rem 0.2rem;
     }
 
     .work-link:hover {
@@ -524,8 +583,8 @@
       right: 1.4rem;
       background: var(--bg-main);
       border: 1px solid var(--border);
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       font-size: 1.25rem;
       line-height: 1;
@@ -635,11 +694,25 @@
       .hero h1 {
         font-size: 1.9rem;
       }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-outline {
+        width: 100%;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
       .profile-modal-top {
         flex-direction: column;
         align-items: flex-start;
       }
+      nav a:not(.nav-cta) {
+        display: none;
+      }
       nav {
+        display: flex;
+        align-items: center;
+      }
+      .brand span {
         display: none;
       }
     }
@@ -654,6 +727,7 @@
         憶啟之心<span>Stan Studio</span>
       </a>
       <nav>
+        <a href="#services">服務方案</a>
         <a href="#works">精選作品</a>
         <a href="javascript:void(0)" onclick="openProfileModal()">學經歷背景</a>
         <a href="#contact" class="nav-cta">聯繫我</a>
@@ -693,6 +767,54 @@
           <li><strong>小說撰寫</strong><span>奇幻冒險與現代題材長短篇故事企劃</span></li>
         </ul>
         <div class="profile-more-hint">點擊查看完整學經歷與背景 →</div>
+      </div>
+    </section>
+
+    <!-- 服務方案區 -->
+    <section class="section" id="services">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">服務方案</h2>
+          <p class="section-subtitle">先選最接近你需求的方案，細節我們聊過再調整，不用一次想完</p>
+        </div>
+      </div>
+      <div class="services-grid">
+        <article class="service-card featured">
+          <span class="work-category">主打 · 給在地店家</span>
+          <h3 class="work-title" style="margin-top:0.8rem;">數位門面包</h3>
+          <div class="service-price">NT$6,800 <small>試賣價 · 7 天交件</small></div>
+          <ul>
+            <li>一頁式網站：介紹、主打商品、價格、照片、營業時間、地圖、一鍵聯絡</li>
+            <li>Google 商家檔案整理，讓客人找得到你</li>
+            <li>品牌故事文案：你的故事＋三個賣點</li>
+            <li>照片視覺整理＋一張封面圖</li>
+            <li>免費部署、零主機費</li>
+          </ul>
+          <a href="#contact" class="btn-primary">預約諮詢</a>
+          <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.7rem;">首家示範價 NT$3,000，限 1 名（換公開案例）</p>
+        </article>
+        <article class="service-card">
+          <span class="work-category">效率工具</span>
+          <h3 class="work-title" style="margin-top:0.8rem;">自動化小工具</h3>
+          <div class="service-price">依需求報價 <small>先聊聊再評估</small></div>
+          <ul>
+            <li>每天重複做的蒐集、整理、彙整，改成自動完成</li>
+            <li>定時寄送整理好的資訊到你的信箱</li>
+            <li>先看你現在的流程，再決定哪一段值得自動化</li>
+          </ul>
+          <a href="#contact" class="btn-outline">聊聊我的流程</a>
+        </article>
+        <article class="service-card">
+          <span class="work-category">互動體驗</span>
+          <h3 class="work-title" style="margin-top:0.8rem;">互動網頁小遊戲</h3>
+          <div class="service-price">依需求報價 <small>先聊聊再評估</small></div>
+          <ul>
+            <li>打開瀏覽器就能玩，不用下載安裝</li>
+            <li>適合品牌活動、教學互動與趣味體驗</li>
+            <li>手機與電腦都能玩</li>
+          </ul>
+          <a href="#contact" class="btn-outline">聊聊我的想法</a>
+        </article>
       </div>
     </section>
 
@@ -778,7 +900,7 @@
         title: '紙間微光｜三語療癒日記應用',
         summary: '支援繁中、英文與日文的輕量化日記網頁應用，提供無干擾書寫介面與陪伴角色解鎖機制。',
         detail: '針對日常情緒書寫設計的輕量化網頁應用，支援手機與電腦安裝使用，提供乾淨無干擾的書寫介面與背景音樂陪伴。',
-        image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fpaper-glimmer.vercel.app?w=800',
         externalUrl: 'https://paper-glimmer.vercel.app',
         externalText: '造訪線上網站 ↗'
       },
@@ -790,7 +912,7 @@
         title: '星盤 × MBTI 性格分析網站',
         summary: '結合星座命盤特質與 MBTI 人格維度的互動分析網頁，呈現多維度性格洞察與視覺化說明。',
         detail: '將星座特質與 MBTI 十六型人格分析整合於互動網頁，讓使用者能快速對照自身性格優勢、盲點與人際互動傾向。',
-        image: 'https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?auto=format&fit=crop&w=800&q=80',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fstar-persona-gate.vercel.app?w=800',
         externalUrl: 'https://star-persona-gate.vercel.app',
         externalText: '造訪線上網站 ↗'
       },
@@ -802,7 +924,7 @@
         title: '檸檬（Fubon Angels）個人應援網站',
         summary: '為啦啦隊員檸檬打造的單頁式應援網站，整合應援語錄卡片、班表篩選、全螢幕應援板與背景音樂。',
         detail: '以明亮應援色系與互動功能為主軸，提供粉絲應援板模式、班表分類檢視與語錄切換體驗，手機與電腦皆可順暢瀏覽。',
-        image: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=800&q=80',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Flemon-fansite.vercel.app%2F?w=800',
         externalUrl: 'https://lemon-fansite.vercel.app/',
         externalText: '造訪線上網站 ↗'
       },
@@ -826,9 +948,9 @@
         title: '橫向動作格鬥網頁小遊戲',
         summary: '打開瀏覽器就能直接遊玩的 2D 橫向卷軸動作遊戲，包含自製角色動作與連擊關卡設計。',
         detail: '向經典街機橫向動作遊戲致敬的個人實作專案，獨立設計角色動作動畫、打擊判定與關卡節奏，無需下載安裝即可於網頁試玩。',
-        image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
-        externalUrl: '',
-        externalText: ''
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Frigheaso.github.io%2Fred-hero-game%2F?w=800',
+        externalUrl: 'https://righeaso.github.io/red-hero-game/',
+        externalText: '直接遊玩 ↗'
       },
       {
         id: 6,
@@ -862,7 +984,7 @@
         title: '好適屋 House Box 品牌展示優化',
         summary: '模組化建築與移動空間網站內容架構重整，強化綠能工法與多元商業應用情境說明。',
         detail: '針對模組屋產品重新梳理首頁資訊層級與文案說服力，涵蓋民宿、特色餐車與咖啡廳等落地案例展示。',
-        image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.house-box.com.tw%2F?w=800',
         externalUrl: 'https://www.house-box.com.tw/',
         externalText: '查看品牌網站 ↗'
       }
