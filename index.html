@@ -817,8 +817,7 @@ nav a:not(.nav-cta):hover{background-size:100% 1px}
 .portfolio-grid{display:block;border-top:1px solid var(--text-primary)}
 .work-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.25rem,3vw,3rem);padding:2rem 0;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;overflow:visible;transition:opacity .3s}
 .work-card:hover{transform:none;box-shadow:none}
-.work-card:nth-child(even){padding-left:8%}
-.work-thumb{height:auto;aspect-ratio:4/3;align-self:start;border:0;clip-path:inset(0);transition:clip-path .35s,filter .35s}
+.work-thumb{height:auto;aspect-ratio:4/3;align-self:start;border:0;width:100%;object-fit:cover;transition:filter .35s}
 .work-card:hover .work-thumb{transform:none}
 .work-body{padding:0;min-width:0}
 .work-meta{justify-content:flex-start;gap:1rem}
@@ -828,7 +827,7 @@ nav a:not(.nav-cta):hover{background-size:100% 1px}
 .work-footer{flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:flex-start;border:0;padding-top:0}
 @media (hover:hover){
   .portfolio-grid:has(.work-card:hover) .work-card:not(:hover):not(:focus-within){opacity:.5}
-  .work-card:hover .work-thumb{clip-path:inset(4%);filter:saturate(1.15)}
+  .work-card:hover .work-thumb{filter:saturate(1.15)}
   .work-card:hover .work-title{color:var(--accent)}
 }
 
@@ -850,7 +849,7 @@ nav a:not(.nav-cta):hover{background-size:100% 1px}
   .hero h1{font-size:clamp(1.5rem,7.8vw,2.25rem)}
   .services-grid{grid-template-columns:1fr}
   .service-card.featured{grid-row:auto}
-  .work-card,.work-card:nth-child(even){grid-template-columns:1fr;gap:1rem;padding:2rem 0}
+  .work-card{grid-template-columns:1fr;gap:1rem;padding:2rem 0}
   #workSearch{width:100%;min-width:0;font-size:16px}
   .contact-actions{width:100%;flex-direction:column}
   .modal-backdrop{padding:.75rem}
