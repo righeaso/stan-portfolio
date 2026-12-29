@@ -1,0 +1,84 @@
+/* === Stan Studio 視覺重構：貼在原本 <style> 的最後面（style 區塊結束標籤之前） === */
+:root{--bg-main:#FBF4EA;--bg-card:#FFFDF9;--text-primary:#1F1A16;--text-secondary:#62574E;--accent:#8A4B22;--accent-soft:#F1E5D5;--border:#E2D6C6;--shadow:0 18px 40px -24px rgba(83,45,20,.35);--sec:clamp(4rem,9vw,8rem)}
+body{line-height:1.8}
+.nav-container,main{max-width:1160px}
+header{background:rgba(251,244,234,.9)}
+.hero h1,.section-title,.contact-info h2,.service-price,.modal-body h2,.profile-modal-section h4,.profile-identity h3{font-family:'Noto Sans TC',sans-serif!important;text-wrap:balance}
+.section{padding:var(--sec) 0}
+.section-title{font-size:clamp(1.9rem,4vw,3rem);line-height:1.2;font-weight:700}
+.section-subtitle{margin-top:.75rem;max-width:34em}
+.section-header{margin-bottom:clamp(2rem,4vw,3.5rem)}
+
+/* Hero */
+.hero{grid-template-columns:1.5fr 1fr;gap:4rem;padding:var(--sec) 0}
+.hero h1{font-size:clamp(2.25rem,4.6vw,3.25rem);line-height:1.22;margin-bottom:1.75rem}
+.hero p{font-size:1rem;max-width:34em}
+.hero-tag{background:none;padding:0 0 .5rem;border-bottom:1px solid var(--accent);border-radius:0}
+.hero-fit{background:none;padding:.25rem 0 .25rem 1rem;border-left:2px solid var(--accent);border-radius:0}
+.profile-card{background:none;border:0;border-top:1px solid var(--text-primary);border-radius:0;box-shadow:none;padding:1.5rem 0 0}
+.profile-card:hover{transform:none;box-shadow:none}
+.profile-more-hint{border-top:1px solid var(--border);transition:letter-spacing .25s}
+.profile-card:hover .profile-more-hint{letter-spacing:.06em}
+
+/* 按鈕與連結 */
+.btn-primary,.btn-outline,.nav-cta,.filter-btn{border-radius:2px}
+.btn-primary,.btn-outline{transition:background-color .25s,color .25s,border-color .25s}
+.btn-outline{background:transparent;border-color:var(--text-primary)}
+.btn-outline:hover{background:var(--text-primary);color:#fff}
+nav a:not(.nav-cta){background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .25s,color .25s}
+nav a:not(.nav-cta):hover{background-size:100% 1px}
+:is(a,button,.profile-card):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* 服務：主方案大區塊 + 兩列細線清單 */
+.services-grid{grid-template-columns:1.1fr 1fr;gap:0 4rem;align-items:start}
+.service-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:2rem 0}
+.service-card.featured{grid-row:span 2;background:var(--accent-soft);border:0;box-shadow:none;padding:clamp(1.5rem,3.5vw,3rem)}
+.service-card.featured .work-title{font-size:2rem}
+.service-card .work-category{align-self:flex-start;background:none;padding:0}
+.service-card ul li{padding-left:1.4em;text-indent:-1.4em}
+.service-card>a{align-self:flex-start}
+
+/* 作品：清單列（呼應影片的零件列表） */
+.portfolio-grid{display:block;border-top:1px solid var(--text-primary)}
+.work-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.25rem,3vw,3rem);padding:2rem 0;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;overflow:visible;transition:opacity .3s}
+.work-card:hover{transform:none;box-shadow:none}
+.work-card:nth-child(even){padding-left:8%}
+.work-thumb{height:auto;aspect-ratio:4/3;align-self:start;border:0;clip-path:inset(0);transition:clip-path .35s,filter .35s}
+.work-card:hover .work-thumb{transform:none}
+.work-body{padding:0;min-width:0}
+.work-meta{justify-content:flex-start;gap:1rem}
+.work-category{border-radius:2px}
+.work-title{font-size:1.4rem;line-height:1.4;transition:color .25s}
+.work-desc{flex:0;max-width:38em}
+.work-footer{flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:flex-start;border:0;padding-top:0}
+@media (hover:hover){
+  .portfolio-grid:has(.work-card:hover) .work-card:not(:hover):not(:focus-within){opacity:.5}
+  .work-card:hover .work-thumb{clip-path:inset(4%);filter:saturate(1.15)}
+  .work-card:hover .work-title{color:var(--accent)}
+}
+
+/* 關於 / 聯絡 / 彈窗 */
+#story>div[aria-hidden]{font-size:clamp(9rem,25vw,18rem)!important}
+.contact-box{background:var(--text-primary);border:0;border-radius:2px;padding:clamp(1.5rem,5vw,4rem);color:#FBF4EA}
+.contact-info{max-width:34em}
+.contact-info h2{font-size:clamp(1.9rem,4vw,3rem)}
+.contact-info p{color:#D9CDBF}
+.contact-box .contact-email{color:#E7B78E!important;overflow-wrap:anywhere}
+.contact-box .btn-primary{background:#FBF4EA;color:var(--text-primary)}
+.contact-box .btn-outline{color:#FBF4EA;border-color:#8F8174}
+.contact-box .btn-primary:hover,.contact-box .btn-outline:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.modal-card,#workSearch{border-radius:2px}
+
+@media (max-width:768px){
+  main,.nav-container{padding-left:1.25rem;padding-right:1.25rem}
+  .hero{grid-template-columns:1fr;gap:3rem;padding:3rem 0 4rem}
+  .hero h1{font-size:clamp(1.5rem,7.8vw,2.25rem)}
+  .services-grid{grid-template-columns:1fr}
+  .service-card.featured{grid-row:auto}
+  .work-card,.work-card:nth-child(even){grid-template-columns:1fr;gap:1rem;padding:2rem 0}
+  #workSearch{width:100%;min-width:0;font-size:16px}
+  .contact-actions{width:100%;flex-direction:column}
+  .modal-backdrop{padding:.75rem}
+  .modal-card{padding:4rem 1.25rem 1.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
