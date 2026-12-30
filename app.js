@@ -30,7 +30,7 @@
         title: '鵝愛讀書｜小企鵝成長閱讀書櫃',
         summary: '餵它讀書，看它長大：拍書架就能自動編目的藏書 App，養一隻會陪你讀書的小企鵝，掃書餵食、讀完長大。',
         detail: '成長型閱讀書櫃 App：拍照掃描書架自動編目分類，補齊作者、主題與預估閱讀時數，並提供單書深層導讀、知識脈絡關聯圖與個人化閱讀路線。主角小企鵝「片片」是使用者的閱讀夥伴，掃描新書等於餵食、標記讀完與完成閱讀路線累積成長值，從企鵝寶寶一路長大，陸續戴上圍巾、眼鏡與帽子。目前已編目 69 冊藏書，支援 Google 登入與手機安裝使用，測試 APK 包裝規劃中。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fbooksoul.ai.studio?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fbooksoul.ai.studio?w=1600',
         externalUrl: 'https://booksoul.ai.studio/',
         externalText: '開啟鵝愛讀書 ↗'
       },
@@ -42,7 +42,7 @@
         title: '紙間微光｜三語療癒日記應用',
         summary: '支援繁中、英文與日文的輕量化日記網頁應用，提供無干擾書寫介面與陪伴角色解鎖機制。',
         detail: '針對日常情緒書寫設計的輕量化網頁應用，支援手機與電腦安裝使用，提供乾淨無干擾的書寫介面與背景音樂陪伴。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fpaper-glimmer.vercel.app?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fpaper-glimmer.vercel.app?w=1600',
         externalUrl: 'https://paper-glimmer.vercel.app',
         externalText: '造訪線上網站 ↗'
       },
@@ -54,7 +54,7 @@
         title: '星盤 × MBTI 性格分析網站',
         summary: '結合星座命盤特質與 MBTI 人格維度的互動分析網頁，呈現多維度性格洞察與視覺化說明。',
         detail: '將星座特質與 MBTI 十六型人格分析整合於互動網頁，讓使用者能快速對照自身性格優勢、盲點與人際互動傾向。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fstar-persona-gate.vercel.app?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fstar-persona-gate.vercel.app?w=1600',
         externalUrl: 'https://star-persona-gate.vercel.app',
         externalText: '造訪線上網站 ↗'
       },
@@ -66,7 +66,7 @@
         title: '檸檬（Fubon Angels）個人應援網站',
         summary: '為啦啦隊員檸檬打造的單頁式應援網站，整合應援語錄卡片、班表篩選、全螢幕應援板與背景音樂。',
         detail: '以明亮應援色系與互動功能為主軸，提供粉絲應援板模式、班表分類檢視與語錄切換體驗，手機與電腦皆可順暢瀏覽。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Flemon-fansite.vercel.app%2F?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Flemon-fansite.vercel.app%2F?w=1600',
         externalUrl: 'https://lemon-fansite.vercel.app/',
         externalText: '造訪線上網站 ↗'
       },
@@ -90,7 +90,7 @@
         title: '橫向動作格鬥網頁小遊戲',
         summary: '打開瀏覽器就能直接遊玩的 2D 橫向卷軸動作遊戲，包含自製角色動作與連擊關卡設計。',
         detail: '向經典街機橫向動作遊戲致敬的個人實作專案，獨立設計角色動作動畫、打擊判定與關卡節奏，無需下載安裝即可於網頁試玩。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Frigheaso.github.io%2Fred-hero-game%2F?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Frigheaso.github.io%2Fred-hero-game%2F?w=1600',
         externalUrl: 'https://righeaso.github.io/red-hero-game/',
         externalText: '直接遊玩 ↗',
         downloadUrl: 'https://github.com/righeaso/red-hero-game/releases/latest/download/alfar.apk',
@@ -117,7 +117,7 @@
         title: '《另一個伊甸》攻略站｜時空貓情報小站',
         summary: '自製的遊戲攻略資料站，收錄主線 1～123 章、副本外傳與裝備大全，全站 432 篇攻略、204 位角色圖鑑。',
         detail: '為手機遊戲《另一個伊甸》整理的非官方粉絲攻略站，涵蓋主線全章節攻略、副本與外傳、約 2,000 件裝備資料與 204 位角色評價圖鑑，資料經交叉查證、重新編排並標明來源。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fanother-edenguidesweb.vercel.app%2F?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fanother-edenguidesweb.vercel.app%2F?w=1600',
         externalUrl: 'https://another-edenguidesweb.vercel.app/',
         externalText: '造訪攻略站 ↗'
       },
@@ -129,7 +129,7 @@
         title: '好適屋 House Box 品牌展示優化',
         summary: '模組化建築與移動空間網站內容架構重整，強化綠能工法與多元商業應用情境說明。',
         detail: '針對模組屋產品重新梳理首頁資訊層級與文案說服力，涵蓋民宿、特色餐車與咖啡廳等落地案例展示。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.house-box.com.tw%2F?w=800',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.house-box.com.tw%2F?w=1600',
         externalUrl: 'https://www.house-box.com.tw/',
         externalText: '查看品牌網站 ↗'
       }
