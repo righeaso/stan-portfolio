@@ -90,7 +90,7 @@
         title: '橫向動作格鬥網頁小遊戲',
         summary: '打開瀏覽器就能直接遊玩的 2D 橫向卷軸動作遊戲，包含自製角色動作與連擊關卡設計。',
         detail: '向經典街機橫向動作遊戲致敬的個人實作專案，獨立設計角色動作動畫、打擊判定與關卡節奏，無需下載安裝即可於網頁試玩。',
-        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Frigheaso.github.io%2Fred-hero-game%2F?w=1600',
+        image: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Frigheaso.github.io%2Fred-hero-game%2F%3Ftitle%3D1?w=1600',
         externalUrl: 'https://righeaso.github.io/red-hero-game/',
         externalText: '直接遊玩 ↗',
         downloadUrl: 'https://github.com/righeaso/red-hero-game/releases/latest/download/alfar.apk',
