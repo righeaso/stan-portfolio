@@ -160,39 +160,19 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(work => `
+      grid.innerHTML = filtered.map(work => {
+        const img = `<img class="work-thumb" src="${work.image}" alt="${work.title}" loading="lazy" draggable="false">`;
+        const isExternal = /^https?:\/\//.test(work.externalUrl || '');
+        const visual = work.externalUrl
+          ? `<a class="work-visual" href="${work.externalUrl}"${isExternal ? ' target="_blank" rel="noopener"' : ''} aria-label="${work.title}">${img}</a>`
+          : `<div class="work-visual work-visual--static">${img}</div>`;
+        return `
         <article class="work-card">
-          <img class="work-thumb" src="${work.image}" alt="${work.title}" loading="lazy">
-          <div class="work-body">
-            <div class="work-meta">
-              <span class="work-category">${work.categoryLabel}</span>
-              <span class="work-year">${work.year}</span>
-            </div>
-            <h3 class="work-title">${work.title}</h3>
-            <p class="work-desc">${work.summary}</p>
-            <div class="work-footer">
-              <button class="work-link" onclick="openDetail(${work.id})">閱讀作品說明 →</button>
-              ${work.externalUrl ? `<a class="work-link" href="${work.externalUrl}" target="_blank" rel="noopener">${work.externalText}</a>` : ''}
-            </div>
-            ${work.downloadUrl ? `<div class="work-download"><a class="work-link" href="${work.downloadUrl}">${work.downloadText}</a><p class="work-note">${work.downloadNote}</p></div>` : ''}
-          </div>
-        </article>
-      `).join('');
+          ${visual}
+          <h3 class="work-title">${work.title}</h3>
+        </article>`;
+      }).join('');
     }
-
-    window.openDetail = function(id) {
-      const work = worksData.find(w => w.id === id);
-      if (!work) return;
-      modalContent.innerHTML = `
-        <span class="work-category">${work.categoryLabel} · ${work.year}</span>
-        <h2 style="font-family: 'Noto Serif TC', serif; margin-top: 0.75rem;">${work.title}</h2>
-        <img class="work-preview-img" src="${work.image}" alt="${work.title}">
-        <p style="color: var(--text-primary); margin-bottom: 1.25rem;">${work.detail}</p>
-        ${work.externalUrl ? `<a href="${work.externalUrl}" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;">${work.externalText}</a>` : ''}
-        ${work.downloadUrl ? `<a href="${work.downloadUrl}" class="btn-primary" style="display:inline-block; margin-left: 0.5rem;">${work.downloadText}</a><p class="work-note">${work.downloadNote}</p>` : ''}
-      `;
-      modal.classList.add('open');
-    };
 
     window.openProfileModal = function() {
       modalContent.innerHTML = `
@@ -285,31 +265,82 @@
 
 (() => {
   const g = document.getElementById('portfolioGrid');
-  const nav = document.createElement('div');
-  nav.className = 'car-nav';
-  nav.innerHTML = '<button type="button" aria-label="上一件作品">←</button><span aria-live="polite"></span><button type="button" aria-label="下一件作品">→</button>';
-  g.after(nav);
-  const [prev, next] = nav.querySelectorAll('button');
-  const label = nav.querySelector('span');
+  if (!g) return;
+  const AUTOPLAY_MS = 4000;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'carousel-wrap';
+  g.before(wrap);
+  wrap.appendChild(g);
+
+  const prev = document.createElement('button');
+  prev.type = 'button';
+  prev.className = 'car-btn car-btn--prev';
+  prev.setAttribute('aria-label', '上一件作品');
+  prev.textContent = '\u2190';
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'car-btn car-btn--next';
+  next.setAttribute('aria-label', '下一件作品');
+  next.textContent = '\u2192';
+  const label = document.createElement('span');
+  label.className = 'car-count';
+  label.setAttribute('aria-live', 'polite');
+  wrap.append(prev, next, label);
+
   const count = () => g.querySelectorAll('.work-card').length;
   const index = () => Math.round(g.scrollLeft / (g.clientWidth || 1));
   const update = () => {
-    const n = count(), i = index();
-    nav.hidden = n === 0;
-    nav.style.display = n ? '' : 'none';
-    label.textContent = (i + 1) + ' / ' + n;
-    prev.disabled = i <= 0;
-    next.disabled = i >= n - 1;
+    const n = count();
+    wrap.hidden = n === 0;
+    label.textContent = n ? (index() + 1) + ' / ' + n : '';
+    const multi = n > 1;
+    prev.hidden = next.hidden = label.hidden = !multi;
   };
-  const go = step => g.scrollTo({ left: (index() + step) * g.clientWidth, behavior: 'smooth' });
-  prev.onclick = () => go(-1);
-  next.onclick = () => go(1);
+  const goTo = i => {
+    const n = count();
+    if (!n) return;
+    const target = ((i % n) + n) % n;
+    g.scrollTo({ left: target * g.clientWidth, behavior: 'smooth' });
+  };
+  const go = step => goTo(index() + step);
+
+  // Autoplay: pause on hover/focus/touch, hidden tab, or open modal; reset after manual nav
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  let interacting = false;
+  const modalOpen = () => {
+    const m = document.getElementById('detailModal');
+    return m && m.classList.contains('open');
+  };
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+  const start = () => {
+    stop();
+    if (reduceMotion || interacting || count() < 2) return;
+    timer = setInterval(() => {
+      if (!document.hidden && !modalOpen()) go(1);
+    }, AUTOPLAY_MS);
+  };
+  const reset = () => start();
+
+  prev.onclick = () => { go(-1); reset(); };
+  next.onclick = () => { go(1); reset(); };
   g.tabIndex = 0;
   g.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); reset(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); reset(); }
   });
   g.addEventListener('scroll', update, { passive: true });
-  new MutationObserver(() => { g.scrollLeft = 0; update(); }).observe(g, { childList: true });
+
+  wrap.addEventListener('pointerenter', () => { interacting = true; stop(); });
+  wrap.addEventListener('pointerleave', () => { interacting = false; start(); });
+  wrap.addEventListener('focusin', () => { interacting = true; stop(); });
+  wrap.addEventListener('focusout', () => { interacting = false; start(); });
+  wrap.addEventListener('touchstart', () => { interacting = true; stop(); }, { passive: true });
+  wrap.addEventListener('touchend', () => { interacting = false; start(); }, { passive: true });
+
+  new MutationObserver(() => { g.scrollLeft = 0; update(); start(); })
+    .observe(g, { childList: true });
   update();
+  start();
 })();
