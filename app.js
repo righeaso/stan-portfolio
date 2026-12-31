@@ -208,14 +208,29 @@
               <div class="desc">深入研究建築年代、空間尺度與建商沿革，同步經營「建築拾光」專頁記錄城市街區光影。</div>
             </li>
             <li>
-              <div class="period">過往經歷</div>
-              <div class="role">資訊系統支援與旅宿營運協作</div>
-              <div class="desc">曾任職於資訊公司與宜蘭度假旅宿體系，累積跨部門溝通與數位工具導入經驗。</div>
+              <div class="period">2024/10 — 至今</div>
+              <div class="role">廣告 AE（數位內容產業）</div>
+              <div class="desc">廣告業務開發與客戶經營，協調客戶、代理商與廠內三方。累計 11～12 年業務與技術實務經驗。</div>
             </li>
             <li>
-              <div class="period">學歷與持續進修</div>
-              <div class="role">大學部畢業（台中）｜數位行銷、搜尋能見度優化與電腦輔助製圖進修</div>
-              <div class="desc">持續研習品牌文案、網站架設與空間製圖實作。</div>
+              <div class="period">2021 — 2024</div>
+              <div class="role">行銷業務｜謝謝你好朋友股份有限公司</div>
+              <div class="desc">專案企劃與執行、客戶開發、社群經營與成效數據分析。</div>
+            </li>
+            <li>
+              <div class="period">2015 — 2017</div>
+              <div class="role">網路行銷業務｜Affiliates.One 聯盟網</div>
+              <div class="desc">廣告媒體規劃、素材製作、契約與帳款管理。</div>
+            </li>
+            <li>
+              <div class="period">2012 — 2014</div>
+              <div class="role">業務工程師、課程規劃師</div>
+              <div class="desc">產品售後技術服務與客訴處理；潛在客戶開發與經銷維護。另有統一超商、超品企業、瑪利多等門市營運銷售經驗。</div>
+            </li>
+            <li>
+              <div class="period">學歷與證照</div>
+              <div class="role">國立臺中科技大學國際企業與貿易系畢業</div>
+              <div class="desc">不動產經紀營業員、Google Ads 多媒體與搜尋廣告認證、Google Analytics 認證、TOEIC 550。英文、日文、台語中等。持續進修數位行銷、網站架設、空間製圖與 AI 應用。</div>
             </li>
           </ul>
         </div>
