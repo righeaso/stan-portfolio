@@ -245,6 +245,19 @@
     }
 
     /* 個人形象卡片 */
+    .hero-photo {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      line-height: 0;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -849,24 +862,10 @@
         </div>
       </div>
 
-      <!-- 個人照片與大眾化服務內容卡片（點擊開啟同頁詳細資料） -->
-      <div class="profile-card" onclick="openProfileModal()" role="button" tabindex="0" aria-label="點擊查看 Stan 完整學經歷與介紹">
-        <div class="profile-header">
-          <img id="personalPhoto" class="profile-avatar" src="./avatar.jpg" alt="Stan 蕭翔允 個人照片">
-          <div class="profile-identity">
-            <h3>Stan 蕭翔允</h3>
-            <p>行銷內容創作者 / 網站與數位工具開發<br>台灣 · 台北 / 宜蘭</p>
-          </div>
-        </div>
-        <ul class="skill-list">
-          <li><strong>行銷內容</strong><span>Threads 行銷名詞系列 90+ 篇、《大畫行銷》動畫講行銷</span></li>
-          <li><strong>網站與程式</strong><span>品牌形象網站、內容站、日常重複作業自動化小工具</span></li>
-          <li><strong>遊戲開發</strong><span>互動網頁小遊戲製作、趣味活動小遊戲開發</span></li>
-          <li><strong>攝影記錄</strong><span>城市街區建築觀察、空間光影紀實（建築拾光）</span></li>
-          <li><strong>小說撰寫</strong><span>奇幻冒險與現代題材長短篇故事企劃</span></li>
-        </ul>
-        <div class="profile-more-hint">點擊查看完整學經歷與背景 →</div>
-      </div>
+      <!-- 個人照片 -->
+      <figure class="hero-photo">
+        <img src="./images/stan-portrait.jpg" alt="Stan 蕭翔允 個人照片">
+      </figure>
     </section>
 
     <!-- 主打作品：行銷 -->
